@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "out"
+
+# Arahkan permanen subdomain netlify.app ke domain utama agar tidak terjadi duplikasi indeks SEO
+[[redirects]]
+  from = "https://kangclipper.netlify.app/*"
+  to = "https://kangclipper.my.id/:splat"
+  status = 301
+  force = true

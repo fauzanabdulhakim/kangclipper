@@ -1,0 +1,45 @@
+{
+  "name": "kangclipper",
+  "version": "1.0.0",
+  "description": "Browser-only video editor for trimming, multi-ratio cropping, batch clipping, watermarking, background blur, and gaming layouts without login.",
+  "homepage": "https://kangclipper.my.id",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fauzanabdulhakim/kangclipper.git"
+  },
+  "private": true,
+  "scripts": {
+    "postinstall": "node scripts/sync-ffmpeg.mjs",
+    "predev": "node scripts/sync-ffmpeg.mjs",
+    "dev": "node server.js",
+    "prebuild": "node scripts/sync-ffmpeg.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "analyze": "ANALYZE=true next build"
+  },
+  "dependencies": {
+    "@ffmpeg/core": "0.12.10",
+    "@ffmpeg/ffmpeg": "0.12.15",
+    "@ffmpeg/util": "0.12.2",
+    "next": "16.5.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "zustand": "5.0.5"
+  },
+  "devDependencies": {
+    "@next/bundle-analyzer": "16.5.0",
+    "@next/eslint-plugin-next": "16.5.0",
+    "@playwright/test": "1.60.0",
+    "@types/node": "25.9.1",
+    "@types/react": "19.2.16",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.5.0",
+    "typescript": "6.0.3",
+    "vitest": "4.1.12"
+  }
+}
